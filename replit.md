@@ -91,3 +91,28 @@ Planned approach appears to be session-based authentication given the inclusion 
 **Fonts**: Google Fonts (Playfair Display, Lora, Cormorant Garamond) loaded via CDN in the HTML template.
 
 **Assets**: Static assets including storefront images and generated product images stored in `attached_assets` directory and imported directly into components.
+
+## Deployment
+
+The application is configured for deployment as a standalone website using Replit's Autoscale deployment.
+
+**Deployment Type**: Autoscale - automatically scales based on traffic and usage, ideal for web applications with variable traffic patterns.
+
+**Build Process**: 
+- Frontend: Vite builds and bundles the React application
+- Backend: ESBuild bundles the Express server
+- Output: All production files are compiled to the `dist` directory
+- Build command: `npm run build`
+
+**Production Server**: 
+- Runs the Express server serving both the API and the pre-built frontend
+- Start command: `npm start` (runs `NODE_ENV=production node dist/index.js`)
+- Port: 5000 (required for Replit deployments)
+
+**To Publish**:
+1. Click the "Publish" button in the Replit workspace
+2. The build process will automatically run
+3. The website will be deployed and accessible via a public URL
+4. Custom domains can be configured in the deployment settings
+
+**Note**: The current setup uses in-memory storage. For production use, consider connecting a PostgreSQL database through Replit's database provisioning for persistent data storage.

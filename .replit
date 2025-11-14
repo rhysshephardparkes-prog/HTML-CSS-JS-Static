@@ -7,7 +7,9 @@ packages = ["static-web-server", "unzip"]
 
 [deployment]
 publicDir = "/"
-deploymentTarget = "static"
+deploymentTarget = "autoscale"
+run = ["npm", "start"]
+build = ["npm", "run", "build"]
 
 [workflows]
 runButton = "Project"
@@ -53,10 +55,6 @@ externalPort = 80
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 42583
-externalPort = 3000
 
 [agent]
 expertMode = true
