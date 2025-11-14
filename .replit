@@ -6,8 +6,9 @@ channel = "stable-24_11"
 packages = ["static-web-server", "unzip"]
 
 [deployment]
-publicDir = "/"
+publicDir = "dist/public"
 deploymentTarget = "static"
+build = ["sh", "-c", "npm run build"]
 
 [workflows]
 runButton = "Project"
